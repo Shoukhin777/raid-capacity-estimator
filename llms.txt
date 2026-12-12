@@ -1,0 +1,21 @@
+# RAID Capacity Estimator
+
+> Estimate nominal data capacity and unused mixed-drive capacity for common RAID layouts.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Layout stripe, mirror, raidz1/2/3 and positive disk sizes in bytes.
+- Output: Raw bytes, modeled usable bytes, parity/redundancy overhead and unused mixed-size capacity.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Simplified equal-smallest-member model for RAIDZ and mirrors, sum for stripes. Excludes filesystem metadata, alignment, slop space, compression and operational fault tolerance.

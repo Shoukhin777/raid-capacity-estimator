@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "raid-capacity-estimator",
+  "title": "RAID Capacity Estimator",
+  "summary": "Estimate nominal data capacity and unused mixed-drive capacity for common RAID layouts.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Layout stripe, mirror, raidz1/2/3 and positive disk sizes in bytes.",
+    "outputs": "Raw bytes, modeled usable bytes, parity/redundancy overhead and unused mixed-size capacity.",
+    "documentation": "README.md",
+    "limitations": "Simplified equal-smallest-member model for RAIDZ and mirrors, sum for stripes. Excludes filesystem metadata, alignment, slop space, compression and operational fault tolerance."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "raid",
+    "storage",
+    "nas",
+    "capacity-planning",
+    "disk",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Raid",
+    "#Storage",
+    "#Nas",
+    "#CapacityPlanning",
+    "#Disk",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Estimate nominal data capacity and unused mixed-drive capacity for common RAID layouts. Inputs: Layout stripe, mirror, raidz1/2/3 and positive disk sizes in bytes. Outputs: Raw bytes, modeled usable bytes, parity/redundancy overhead and unused mixed-size capacity. Limits: Simplified equal-smallest-member model for RAIDZ and mirrors, sum for stripes. Excludes filesystem metadata, alignment, slop space, compression and operational fault tolerance.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
